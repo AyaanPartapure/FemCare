@@ -1,0 +1,14 @@
+FEMCARE PREMIUM 2.0 — QA RESULTS
+
+PASS — JavaScript syntax: premium/data.js, ui.js, app.js (node --check).
+PASS — Isolated Chromium/Playwright UI run: 36 routes at 320, 360, 375, 390, 412, 430 and 600 CSS pixels (252 screen/width combinations); no detected document or element horizontal overflow and no uncaught JS errors during the run.
+PASS — Dashboard direct access, navigation, calendar month changes and period logging, hydration increment, metric addition, app back-handler, all 19 form configurations create/edit/delete, FemiAI prompt and typed message, feedback, profile edit, appearance and larger-text toggles, reset.
+PASS — Data serialization/reload with an in-memory localStorage substitute; actual persistent storage across Android process restart not verified.
+PASS — Browser offline switch after loading the bundled UI: water and FemiAI interactions; no external HTTP requests observed. Browser harness inlines the local scripts, styles and images because browser policy blocks navigation to local URLs. This is not an airplane-mode cold-start APK test.
+PASS — Local image assets optimized and valid JPEGs; browser previews rendered.
+
+NOT TESTED — Android APK compilation, install, WebView process restart, physical back/keyboard behavior, OS-level screen-reader and font scaling, system alarm delivery, real medical device integration, full exhaustive button-by-button test, and full accessibility conformance. SDK and Gradle not installed in the authoring environment. Android first build may require dependency downloads and local SDK configuration. No APK is included.
+
+LIMITATIONS — Original source retained for future backend work, but the new demo is not feature-parity with the legacy clinical workflows. No real clinical assessment, live AI, live sensor readings, PDF export, push notification or secure medical record storage. The new app has educational/tracking views for life stages, PCOS and thyroid. All health readings and reports are fictional.
+
+Reproduce isolated test: Python + Playwright + Chromium, then python build-support/test-premium.py. The test uses a mock localStorage and inlined assets. On a real phone, test app install, cold startup offline, logging then force-stop/reopen, small font/display sizes, keyboard and hardware back, and every action before demo presentation.

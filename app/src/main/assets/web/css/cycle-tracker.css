@@ -1,0 +1,331 @@
+/* ==========================================================================
+   FEMCARE CYCLE TRACKING & PERIOD LOGGING MODULE (Baby Pink + Ice Blue)
+   ========================================================================== */
+
+/* Hero Ambience Shifts */
+.dashboard-hero-editorial.hero-morning {
+    background: linear-gradient(135deg, rgba(251, 225, 234, 0.55) 0%, rgba(221, 244, 250, 0.6) 100%);
+}
+.dashboard-hero-editorial.hero-afternoon {
+    background: linear-gradient(135deg, rgba(225, 246, 253, 0.6) 0%, rgba(255, 255, 255, 0.85) 100%);
+    border-color: rgba(190, 232, 247, 0.6);
+}
+.dashboard-hero-editorial.hero-evening {
+    background: linear-gradient(135deg, rgba(240, 225, 250, 0.55) 0%, rgba(251, 225, 234, 0.6) 100%);
+    border-color: rgba(220, 195, 235, 0.5);
+}
+.dashboard-hero-editorial.hero-night {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.08) 0%, rgba(225, 235, 250, 0.6) 100%);
+    border-color: rgba(180, 205, 235, 0.5);
+}
+
+.greeting-icon-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.9);
+    margin-right: 8px;
+    vertical-align: middle;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* Cycle Hero & Progress Ring */
+.cycle-hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 24px;
+}
+
+.cycle-progress-bar-container {
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 16px 0;
+}
+
+.cycle-phase-track {
+    position: relative;
+    height: 12px;
+    border-radius: 6px;
+    background: #E2E8F0;
+    overflow: hidden;
+    display: flex;
+}
+
+.phase-segment {
+    height: 100%;
+}
+.phase-menstrual-seg { width: 18%; background: var(--pink-primary); }
+.phase-follicular-seg { width: 28%; background: var(--blue-primary); }
+.phase-ovulation-seg { width: 14%; background: #C084FC; }
+.phase-luteal-seg { width: 40%; background: #FCD34D; }
+
+.cycle-day-marker {
+    position: absolute;
+    top: -4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 3px solid var(--pink-deep);
+    box-shadow: 0 2px 8px rgba(201, 108, 137, 0.4);
+    transform: translateX(-50%);
+    transition: left 0.4s var(--ease-premium);
+}
+
+.cycle-phase-legend {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-top: 10px;
+}
+.phase-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+/* Period Flow Badges */
+.flow-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+.flow-light {
+    background: var(--pink-light);
+    color: var(--pink-deep);
+    border: 1px solid var(--pink-soft);
+}
+.flow-medium {
+    background: var(--pink-soft);
+    color: #9D3C5C;
+    border: 1px solid var(--pink-primary);
+}
+.flow-heavy {
+    background: rgba(225, 29, 72, 0.12);
+    color: #BE123C;
+    border: 1px solid rgba(225, 29, 72, 0.3);
+}
+.flow-very-heavy {
+    background: rgba(159, 18, 57, 0.12);
+    color: #881337;
+    border: 1px solid rgba(159, 18, 57, 0.35);
+}
+
+/* Interactive Calendar */
+.cycle-calendar-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 24px;
+}
+
+.calendar-header-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calendar-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all var(--motion-fast) var(--ease-premium);
+}
+.calendar-nav-btn:hover {
+    background: var(--blue-soft);
+    border-color: var(--blue-primary);
+    color: var(--blue-deep);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+.calendar-day-header {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 8px 0;
+}
+
+.calendar-day-cell {
+    min-height: 48px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+    transition: all var(--motion-fast) var(--ease-premium);
+    background: var(--bg-main);
+}
+
+.calendar-day-cell:hover {
+    border-color: var(--blue-primary);
+    background: var(--blue-light);
+    transform: scale(1.04);
+    z-index: 2;
+}
+
+.calendar-day-cell.other-month {
+    opacity: 0.35;
+}
+
+.calendar-day-cell.is-today {
+    border: 2px solid var(--blue-deep) !important;
+    background: var(--blue-soft);
+}
+
+.calendar-day-cell.is-period {
+    background: var(--pink-soft) !important;
+    border: 1px solid var(--pink-primary) !important;
+    color: var(--pink-deep);
+    font-weight: 700;
+}
+
+.calendar-day-cell.is-forecast {
+    background: rgba(244, 175, 195, 0.15) !important;
+    border: 1px dashed var(--pink-primary) !important;
+    color: var(--pink-deep);
+}
+
+.calendar-day-cell.is-fertile {
+    background: rgba(192, 132, 252, 0.12);
+    border: 1px solid rgba(192, 132, 252, 0.3);
+}
+
+.cal-day-num {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cal-day-indicator {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+    height: 6px;
+}
+.dot-period { width: 5px; height: 5px; border-radius: 50%; background: var(--pink-deep); }
+.dot-symptom { width: 5px; height: 5px; border-radius: 50%; background: var(--status-orange); }
+
+/* Period History Cards */
+.period-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.period-history-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all var(--motion-fast) var(--ease-premium);
+}
+.period-history-card:hover {
+    border-color: var(--pink-primary);
+    box-shadow: 0 6px 18px rgba(244, 175, 195, 0.15);
+    transform: translateY(-1px);
+}
+
+.ph-date-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.ph-date-range {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+.ph-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.ph-actions-col {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Modal Form Styles */
+.form-toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin: 8px 0 16px 0;
+    cursor: pointer;
+}
+
+.flow-selector-group {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.flow-choice-btn {
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all var(--motion-fast) var(--ease-premium);
+}
+.flow-choice-btn:hover {
+    background: var(--pink-light);
+    border-color: var(--pink-primary);
+}
+.flow-choice-btn.active {
+    background: var(--pink-soft);
+    border-color: var(--pink-deep);
+    color: var(--pink-deep);
+    box-shadow: 0 2px 8px rgba(201, 108, 137, 0.2);
+}

@@ -1,0 +1,295 @@
+/* modules.css - Secondary Pages & Components */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+.page-header h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; }
+
+/* Grid Layouts */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+.two-col-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+/* Empty States */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+    text-align: center;
+    background: var(--bg-card);
+    border: 1px dashed var(--border-color);
+    border-radius: 18px;
+}
+.empty-state h3 { font-size: 18px; margin-bottom: 8px; color: var(--text-main); }
+.empty-state p { font-size: 14px; max-width: 340px; color: var(--text-muted); }
+
+/* Live Health Oscilloscope */
+.oscilloscope-container { margin-bottom: 32px; }
+.oscilloscope-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.legend { display: flex; gap: 20px; font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+.legend-item { display: flex; align-items: center; gap: 8px; }
+.color-box { width: 12px; height: 12px; border-radius: 4px; }
+.bg-pink { background-color: var(--pink-deep); }
+.bg-blue { background-color: var(--blue-deep); }
+
+#main-oscilloscope {
+    width: 100%;
+    background: var(--bg-main);
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+}
+
+.live-metrics-footer { display: flex; gap: 32px; }
+.live-metric { display: flex; flex-direction: column; }
+.lm-label { font-size: 13px; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
+.lm-val { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; color: var(--text-main); }
+
+/* ==========================================================================
+   HEALTH TRENDS INTERACTIVE ENGINE STYLES
+   ========================================================================== */
+
+.trend-tabs-scroll-container {
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+.trend-tabs-scroll-container::-webkit-scrollbar {
+    height: 4px;
+}
+.trend-tabs-scroll-container::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+.trend-tabs-bar {
+    display: flex;
+    gap: 8px;
+    min-width: max-content;
+}
+
+.trend-metric-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    outline: none;
+}
+.trend-metric-btn:hover {
+    background: var(--blue-light);
+    border-color: var(--blue-primary);
+    color: var(--text-main);
+    transform: translateY(-1px);
+}
+.trend-metric-btn.active {
+    background: linear-gradient(135deg, var(--pink-light) 0%, var(--blue-light) 100%);
+    border-color: var(--pink-primary);
+    color: var(--text-main);
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(246, 182, 200, 0.2);
+}
+.trend-metric-btn:focus-visible {
+    box-shadow: 0 0 0 3px rgba(117, 201, 230, 0.4);
+}
+
+.time-range-segmented-control {
+    display: inline-flex;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 4px;
+    gap: 4px;
+}
+
+.time-range-btn {
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    outline: none;
+}
+.time-range-btn:hover {
+    color: var(--text-main);
+}
+.time-range-btn.active {
+    background: var(--blue-light);
+    color: var(--blue-deep);
+    border: 1px solid var(--blue-primary);
+}
+
+.time-range-btn.live-range-btn {
+    color: var(--status-green);
+    font-weight: 800;
+}
+.time-range-btn.live-range-btn.active {
+    background: rgba(16, 185, 129, 0.12);
+    color: #059669;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.trend-tooltip {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 10px 14px;
+    box-shadow: 0 8px 24px rgba(38, 49, 66, 0.12);
+    pointer-events: none;
+    z-index: 20;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.trend-summary-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.trend-stat-box {
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.2s ease;
+}
+.trend-stat-box:hover {
+    background: var(--bg-card);
+    border-color: var(--blue-primary);
+}
+
+.stat-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.stat-value-row {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.stat-number {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.stat-unit {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* Life Stage */
+.lifestage-hero {
+    background: linear-gradient(135deg, var(--blue-soft) 0%, var(--pink-soft) 100%);
+    border: 1px solid var(--blue-primary);
+    border-radius: 20px;
+    padding: 36px;
+    margin-bottom: 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.lifestage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card-icon { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; }
+.assessment-badge { display: inline-block; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+
+/* Wellness */
+.filter-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; }
+.filter-tab {
+    padding: 10px 20px;
+    border-radius: 24px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+.filter-tab:hover { background: var(--bg-main); }
+.filter-tab.active { background: var(--blue-deep); color: white; border-color: var(--blue-deep); }
+
+.wellness-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; cursor: pointer; }
+.wellness-img-placeholder { height: 160px; background: linear-gradient(135deg, var(--blue-soft), var(--pink-soft)); display: flex; align-items: center; justify-content: center; color: var(--bg-card); }
+.wellness-content { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+.wellness-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); font-weight: 700; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.wellness-content h4 { margin-bottom: 8px; font-size: 18px; font-weight: 600; }
+.wellness-desc { font-size: 14px; line-height: 1.5; color: var(--text-secondary); }
+
+/* Assessments CDSS */
+.trust-badges { display: flex; gap: 12px; }
+.trust-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue-deep);
+    background-color: var(--blue-light);
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--blue-primary);
+}
+.status-indicator-small { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--status-green); }
+
+.technical-details { background: var(--bg-main); border-radius: 12px; padding: 16px; border: 1px solid var(--border-color); }
+.technical-details summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text-secondary); outline: none; }
+.cdss-terminal-wrapper { background: #111827; border-radius: 8px; padding: 16px; }
+.console-log { color: #80CFE9; font-family: 'SFMono-Regular', Consolas, "Liberation Mono", Menlo, monospace; height: 150px; overflow-y: auto; font-size: 12px; line-height: 1.6; }
+.log-info { color: #80CFE9; } .log-warn { color: #F59E0B; }
+
+.medical-disclaimer { font-size: 13px; font-weight: 500; color: var(--text-muted); text-align: center; background: var(--bg-main); padding: 16px; border-radius: 12px; border: 1px solid var(--border-color); }
+
+/* Settings */
+.setting-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--divider-color); }
+.setting-row:last-child { border-bottom: none; }
+
+/* ==========================================================================
+   GLOBAL PREMIUM ANIMATIONS
+   ========================================================================== */
+
+.fade-in { animation: fadeIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.slide-up { animation: slideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}

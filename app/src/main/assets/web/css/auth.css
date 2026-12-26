@@ -1,0 +1,991 @@
+/* ==========================================================================
+   FEMCARE AUTHENTICATION EXPERIENCE (Compact 100% Viewport, Zero Scroll)
+   ========================================================================== */
+
+.auth-overlay-container {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: radial-gradient(circle at 12% 15%, rgba(244, 175, 195, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 88% 85%, rgba(190, 232, 247, 0.32) 0%, transparent 45%),
+                #F8FAFC;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    height: 100dvh;
+    max-height: 100vh;
+    overflow-y: auto;
+    transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s;
+}
+
+.auth-overlay-container.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.auth-split-card {
+    display: flex;
+    width: 100%;
+    max-width: 960px;
+    max-height: min(640px, 94vh);
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: 28px;
+    box-shadow: 0 20px 50px rgba(34, 48, 66, 0.10);
+    overflow: hidden;
+    animation: authCardEntrance 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes authCardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   LEFT: Visual Storytelling Panel
+   -------------------------------------------------------------------------- */
+
+.auth-visual-panel {
+    flex: 1.08;
+    background: linear-gradient(145deg, rgba(251, 225, 234, 0.45) 0%, rgba(230, 247, 253, 0.5) 100%);
+    padding: 32px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    border-right: 1px solid var(--border-color);
+}
+
+.auth-brand-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.auth-logo-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--pink-primary), var(--blue-primary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(244, 175, 195, 0.35);
+}
+
+.auth-brand-name {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    color: var(--text-main);
+}
+
+.auth-visual-center {
+    position: relative;
+    margin: 14px 0;
+}
+
+.auth-image-frame {
+    width: 100%;
+    height: 185px;
+    border-radius: 20px 60px 20px 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(34, 48, 66, 0.08);
+    position: relative;
+}
+
+.auth-image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Floating Biometrics Badges */
+.auth-floating-pill {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    padding: 6px 12px;
+    box-shadow: 0 6px 16px rgba(34, 48, 66, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.pill-top-right {
+    top: 10px;
+    right: 12px;
+    animation: floatSlow 4s ease-in-out infinite alternate;
+}
+
+.pill-bottom-left {
+    bottom: 10px;
+    left: 12px;
+    animation: floatSlow 4s ease-in-out infinite alternate 2s;
+}
+
+@keyframes floatSlow {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-4px); }
+}
+
+.auth-visual-narrative h2 {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.3px;
+    margin-bottom: 4px;
+}
+
+.auth-visual-narrative p {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   RIGHT: Form Panel
+   -------------------------------------------------------------------------- */
+
+.auth-form-panel {
+    flex: 1;
+    padding: 28px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #FFFFFF;
+    position: relative;
+    overflow-y: auto;
+}
+
+.auth-view-step {
+    display: none;
+    animation: authFadeIn 0.3s ease;
+}
+
+.auth-view-step.active {
+    display: block;
+}
+
+@keyframes authFadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.auth-form-title {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.4px;
+    margin-bottom: 2px;
+}
+
+.auth-form-subtitle {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    margin-bottom: 18px;
+}
+
+.auth-input-group {
+    margin-bottom: 12px;
+}
+
+.auth-input-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+}
+
+.auth-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.auth-input-icon {
+    position: absolute;
+    left: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.auth-input-control {
+    width: 100%;
+    height: 40px;
+    padding: 8px 38px 8px 36px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    outline: none;
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-input-control:focus {
+    border-color: var(--pink-primary);
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(244, 175, 195, 0.25);
+}
+
+.auth-password-toggle {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 12px 0 16px 0;
+    font-size: 12px;
+}
+
+.auth-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.auth-link {
+    color: var(--pink-deep);
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 12px;
+    transition: color 0.15s ease;
+}
+
+.auth-link:hover {
+    color: #B5506E;
+    text-decoration: underline;
+}
+
+.auth-submit-btn {
+    width: 100%;
+    height: 42px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--pink-primary) 0%, var(--pink-hover) 100%);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(244, 175, 195, 0.35);
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-submit-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(244, 175, 195, 0.45);
+}
+
+.auth-submit-btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.auth-security-reassurance {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* Subtle Demo Credentials Link */
+.auth-demo-shortcut {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.auth-demo-shortcut a {
+    color: var(--blue-deep);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-demo-shortcut a:hover {
+    text-decoration: underline;
+}
+
+/* Avatar Wrapper & Dropdown Menu */
+.user-avatar-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-soft) 0%, var(--blue-soft) 100%);
+    border: 2px solid var(--border-color);
+    color: var(--text-main);
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    transition: transform var(--motion-fast) var(--ease-premium),
+                border-color var(--motion-fast) var(--ease-premium),
+                box-shadow var(--motion-fast) var(--ease-premium);
+}
+
+.user-avatar:hover {
+    transform: scale(1.03);
+    border-color: var(--pink-primary);
+    box-shadow: 0 0 0 3px rgba(244, 175, 195, 0.28);
+}
+
+.user-avatar-wrapper.menu-open .user-avatar {
+    border-color: var(--pink-deep);
+    box-shadow: 0 0 0 4px rgba(244, 175, 195, 0.38);
+    transform: scale(1.02);
+}
+
+.avatar-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 230px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    box-shadow: 0 16px 40px rgba(34, 48, 66, 0.12);
+    padding: 8px;
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px) scale(0.98);
+    transition: opacity var(--motion-fast) var(--ease-premium),
+                transform var(--motion-fast) var(--ease-premium),
+                visibility var(--motion-fast);
+}
+
+.avatar-dropdown-menu.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+.avatar-dropdown-header {
+    padding: 8px 12px;
+}
+
+.avatar-dropdown-header strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.avatar-dropdown-header span {
+    font-size: 11.5px;
+    color: var(--text-muted);
+}
+
+.avatar-dropdown-divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: 6px 0;
+}
+
+.avatar-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: none;
+    background: none;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    text-align: left;
+    outline: none;
+    transition: background-color var(--motion-fast) ease, color var(--motion-fast) ease;
+}
+
+.avatar-dropdown-item:hover,
+.avatar-dropdown-item.item-profile:hover,
+.avatar-dropdown-item.item-settings:hover {
+    background-color: var(--blue-soft);
+    color: var(--blue-deep);
+}
+
+.avatar-dropdown-item.item-privacy:hover {
+    background-color: var(--pink-soft);
+    color: var(--pink-deep);
+}
+
+.avatar-dropdown-item.text-danger {
+    color: #DC2626;
+}
+
+.avatar-dropdown-item.text-danger:hover {
+    background-color: rgba(239, 68, 68, 0.08);
+    color: #EF4444;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .auth-split-card {
+        flex-direction: column;
+        max-height: none;
+    }
+    .auth-visual-panel {
+        display: none;
+    }
+    .auth-form-panel {
+        padding: 32px 24px;
+    }
+}
+
+/* ==========================================================================
+   FEMCARE DIGITAL HEALTH GENESIS SEQUENCE & FULL-VIEWPORT OPENING
+   ========================================================================== */
+
+#auth-loading-screen.boot-screen-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: #F8FAFC;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+}
+
+#auth-loading-screen.boot-morphing {
+    opacity: 0;
+    transform: scale(0.96);
+    filter: blur(12px);
+    pointer-events: none;
+}
+
+#auth-loading-screen.boot-complete {
+    display: none !important;
+    pointer-events: none !important;
+}
+
+.boot-backdrop {
+    position: absolute;
+    inset: 0;
+    background: #F8FAFC;
+    z-index: 1;
+}
+
+.boot-ambient-pink {
+    position: absolute;
+    top: 15%;
+    left: 18%;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(244, 175, 195, 0.42) 0%, rgba(244, 175, 195, 0.04) 65%, transparent 80%);
+    filter: blur(60px);
+    animation: bootAmbientPulse 7s ease-in-out infinite alternate;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.boot-ambient-blue {
+    position: absolute;
+    bottom: 15%;
+    right: 18%;
+    width: 560px;
+    height: 560px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(190, 232, 247, 0.52) 0%, rgba(190, 232, 247, 0.06) 65%, transparent 80%);
+    filter: blur(60px);
+    animation: bootAmbientPulse 8s ease-in-out infinite alternate-reverse;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.boot-vignette-center {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(34, 48, 66, 0.04) 100%);
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Phase 1: Organic Background Path */
+.boot-organic-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.boot-organic-path {
+    stroke-dasharray: 1800;
+    stroke-dashoffset: 1800;
+    animation: bootOrganicDraw 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+@keyframes bootOrganicDraw {
+    to { stroke-dashoffset: 0; }
+}
+
+/* Phase 2: Pink & Blue Energy Ribbons */
+.boot-ribbon {
+    position: absolute;
+    height: 140px;
+    border-radius: 9999px;
+    filter: blur(28px);
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.boot-ribbon-pink {
+    width: 480px;
+    top: 35%;
+    left: -120px;
+    background: linear-gradient(90deg, rgba(244,175,195,0.8), rgba(201,108,137,0.6));
+    animation: bootRibbonFloatLeft 3.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+.boot-ribbon-blue {
+    width: 440px;
+    bottom: 35%;
+    right: -100px;
+    background: linear-gradient(90deg, rgba(77,167,199,0.7), rgba(190,232,247,0.8));
+    animation: bootRibbonFloatRight 3.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+@keyframes bootRibbonFloatLeft {
+    0% { transform: translate(0, 0) rotate(-15deg); opacity: 0; }
+    50% { transform: translate(240px, -40px) rotate(8deg); opacity: 0.8; }
+    100% { transform: translate(45vw, -10vh) scale(0.4); opacity: 0; }
+}
+
+@keyframes bootRibbonFloatRight {
+    0% { transform: translate(0, 0) rotate(15deg); opacity: 0; }
+    50% { transform: translate(-220px, 40px) rotate(-8deg); opacity: 0.8; }
+    100% { transform: translate(-45vw, 10vh) scale(0.4); opacity: 0; }
+}
+
+/* Phase 4: Fullscreen Viewport Constellation */
+.boot-constellation-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+}
+
+.constellation-node {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color, #E2E8F0);
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-main, #223042);
+    box-shadow: 0 4px 16px rgba(34, 48, 66, 0.06);
+    opacity: 0;
+    animation: bootConstellationEnter 1.6s cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards;
+}
+
+.c-top-left { top: 18%; left: 12%; }
+.c-top-right { top: 18%; right: 12%; }
+.c-bottom-left { bottom: 22%; left: 12%; }
+.c-bottom-right { bottom: 22%; right: 12%; }
+.c-mid-left { top: 48%; left: 8%; }
+.c-mid-right { top: 48%; right: 8%; }
+
+@keyframes bootConstellationEnter {
+    0% { opacity: 0; transform: scale(0.7) translateY(12px); }
+    40% { opacity: 1; transform: scale(1.05) translateY(0); }
+    75% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.85); }
+}
+
+.constellation-lines-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.c-line {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: bootConstLineDraw 1.4s cubic-bezier(0.22, 1, 0.36, 1) 1.25s forwards;
+}
+
+@keyframes bootConstLineDraw {
+    to { stroke-dashoffset: 0; }
+}
+
+/* Phase 5: Camera Depth Blur Stage */
+.boot-depth-stage {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* Phase 7: Ignition Wave */
+.boot-ignition-wave {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(190,232,247,0.6) 0%, rgba(244,175,195,0.4) 50%, transparent 80%);
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.5);
+    animation: bootIgnitionExpand 1.6s cubic-bezier(0.22, 1, 0.36, 1) 2.4s 1 forwards;
+    z-index: 8;
+}
+
+@keyframes bootIgnitionExpand {
+    0% { opacity: 0.9; transform: scale(0.5); }
+    100% { opacity: 0; transform: scale(22); }
+}
+
+/* Stage Layout */
+.boot-stage {
+    position: relative;
+    z-index: 12;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px;
+}
+
+.boot-logo-wrapper {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+}
+
+.boot-brand-mark {
+    width: 84px;
+    height: 84px;
+    filter: drop-shadow(0 14px 32px rgba(244, 175, 195, 0.5));
+    animation: bootLogoEnter 0.75s cubic-bezier(0.22, 1, 0.36, 1) 1.9s both;
+}
+
+@keyframes bootLogoEnter {
+    0% { opacity: 0; transform: scale(0.8) translateY(14px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.boot-signal-stroke {
+    stroke-dasharray: 140;
+    stroke-dashoffset: 140;
+    animation: bootSignalDraw 1.4s cubic-bezier(0.22, 1, 0.36, 1) 2.2s forwards;
+    filter: drop-shadow(0 2px 8px rgba(155, 224, 247, 0.7));
+}
+
+@keyframes bootSignalDraw {
+    to { stroke-dashoffset: 0; }
+}
+
+/* Phase 7: Halo Rings */
+.boot-halo-ring {
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.boot-halo-ring.halo-1 {
+    border-color: rgba(244, 175, 195, 0.55);
+    animation: bootHaloExpand 1.8s cubic-bezier(0.22, 1, 0.36, 1) 2.3s 1 forwards;
+}
+
+.boot-halo-ring.halo-2 {
+    border-color: rgba(190, 232, 247, 0.65);
+    animation: bootHaloExpand 1.8s cubic-bezier(0.22, 1, 0.36, 1) 2.45s 1 forwards;
+}
+
+.boot-halo-ring.halo-3 {
+    border-color: rgba(34, 48, 66, 0.15);
+    animation: bootHaloExpand 1.8s cubic-bezier(0.22, 1, 0.36, 1) 2.6s 1 forwards;
+}
+
+@keyframes bootHaloExpand {
+    0% { transform: scale(0.75); opacity: 0.9; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Phase 10: Health Module Orbit Network */
+.boot-module-orbit {
+    position: absolute;
+    inset: -32px;
+    pointer-events: none;
+}
+
+.boot-mod-icon {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border-color, #E2E8F0);
+    box-shadow: 0 4px 14px rgba(34, 48, 66, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.5);
+    animation: bootModulePop 1.2s cubic-bezier(0.22, 1, 0.36, 1) 2.7s forwards;
+}
+
+.boot-mod-icon.m-live { top: -8px; left: 50%; transform: translateX(-50%) scale(0.5); }
+.boot-mod-icon.m-cycle { top: 30%; right: -16px; }
+.boot-mod-icon.m-symptoms { bottom: 8%; right: 0px; }
+.boot-mod-icon.m-wellness { bottom: 8%; left: 0px; }
+.boot-mod-icon.m-femiai { top: 30%; left: -16px; }
+
+@keyframes bootModulePop {
+    0% { opacity: 0; transform: scale(0.4); }
+    50% { opacity: 1; transform: scale(1.15); }
+    80% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.8); }
+}
+
+/* Typography & Taglines */
+.boot-wordmark {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    color: var(--text-main, #223042);
+    margin-bottom: 4px;
+    animation: bootWordmarkEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) 2.7s both;
+}
+
+.boot-tagline {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--pink-deep, #C96C89);
+    margin-bottom: 8px;
+    letter-spacing: -0.2px;
+    animation: bootWordmarkEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) 2.8s both;
+}
+
+.boot-status-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary, #64748B);
+    margin-bottom: 24px;
+    animation: bootWordmarkEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) 2.9s both;
+}
+
+@keyframes bootWordmarkEnter {
+    0% { opacity: 0; transform: translateY(8px); filter: blur(4px); }
+    100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.boot-progress-track {
+    width: 170px;
+    height: 4px;
+    border-radius: 9999px;
+    background: rgba(226, 232, 240, 0.85);
+    overflow: hidden;
+    position: relative;
+}
+
+.boot-progress-fill {
+    height: 100%;
+    width: 35%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, var(--pink-primary, #F4AFC3) 0%, var(--blue-primary, #9BE0F7) 100%);
+    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 0 14px rgba(244, 175, 195, 0.7);
+}
+
+/* Skip Action Button */
+.boot-skip-btn {
+    position: absolute;
+    bottom: 28px;
+    right: 28px;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color, #E2E8F0);
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary, #64748B);
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(34, 48, 66, 0.05);
+    transition: all 0.2s ease;
+}
+
+.boot-skip-btn:hover {
+    background: #FFFFFF;
+    color: var(--text-main, #223042);
+    transform: translateY(-1px);
+}
+
+/* Fast Mode / Repeat Refresh */
+.boot-screen-overlay.boot-fast-mode .boot-organic-svg,
+.boot-screen-overlay.boot-fast-mode .boot-ribbon,
+.boot-screen-overlay.boot-fast-mode .boot-constellation-stage,
+.boot-screen-overlay.boot-fast-mode .boot-module-orbit {
+    display: none !important;
+}
+
+.boot-screen-overlay.boot-fast-mode .boot-brand-mark {
+    animation-delay: 0.1s !important;
+}
+
+.boot-screen-overlay.boot-fast-mode .boot-wordmark,
+.boot-screen-overlay.boot-fast-mode .boot-tagline,
+.boot-screen-overlay.boot-fast-mode .boot-status-text {
+    animation-delay: 0.25s !important;
+}
+
+/* Reduced Motion Mode */
+.boot-screen-overlay.boot-reduced-motion .boot-ambient-pink,
+.boot-screen-overlay.boot-reduced-motion .boot-ambient-blue,
+.boot-screen-overlay.boot-reduced-motion .boot-halo-ring,
+.boot-screen-overlay.boot-reduced-motion .boot-organic-svg,
+.boot-screen-overlay.boot-reduced-motion .boot-ribbon,
+.boot-screen-overlay.boot-reduced-motion .boot-constellation-stage,
+.boot-screen-overlay.boot-reduced-motion .boot-module-orbit {
+    animation: none !important;
+    display: none !important;
+}
+
+.boot-screen-overlay.boot-reduced-motion .boot-signal-stroke {
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+}
+
+.boot-screen-overlay.boot-reduced-motion.boot-morphing {
+    transition: opacity 0.25s ease !important;
+    transform: none !important;
+    filter: none !important;
+}
+
+/* ==========================================================================
+   POST-AUTHENTICATION ACTIVATION & CINEMATIC-TO-LOGIN MORPHING STYLES
+   ========================================================================== */
+
+#auth-loading-screen.boot-to-login-morph {
+    opacity: 0;
+    transform: scale(1.02);
+    filter: blur(8px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.65s ease;
+}
+
+.boot-screen-overlay.post-auth-activation {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    z-index: 999999 !important;
+    background: #F8FAFC !important;
+}
+
+.post-auth-greeting {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    color: var(--text-main, #223042);
+    margin-bottom: 6px;
+    animation: postAuthEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.post-auth-subtext {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-secondary, #64748B);
+    animation: postAuthEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+@keyframes postAuthEnter {
+    0% { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+    100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.post-auth-ring {
+    animation: bootIgnitionExpand 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s 1 forwards !important;
+}
+
+.post-auth-logo {
+    animation: postAuthLogoPulse 1.2s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate !important;
+}
+
+@keyframes postAuthLogoPulse {
+    0% { transform: scale(1); filter: drop-shadow(0 10px 24px rgba(244, 175, 195, 0.4)); }
+    100% { transform: scale(1.06); filter: drop-shadow(0 14px 32px rgba(155, 224, 247, 0.6)); }
+}

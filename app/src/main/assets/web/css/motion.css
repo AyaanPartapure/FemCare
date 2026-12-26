@@ -1,0 +1,1199 @@
+/* ============================================================
+   FEMCARE — MOTION DESIGN SYSTEM
+   motion.css  |  Full design-system animation layer
+   ============================================================ */
+
+/* ============================================================
+   1. MOTION TOKENS
+   ============================================================ */
+:root {
+  /* Duration tokens */
+  --motion-micro:    80ms;
+  --motion-fast:    160ms;
+  --motion-base:    240ms;
+  --motion-moderate:340ms;
+  --motion-slow:    480ms;
+  --motion-hero:    700ms;
+
+  /* Easing tokens */
+  --ease-out-expo:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-back:   cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in-expo:    cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out:     cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-spring:     cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-linear:     linear;
+
+  /* Shadow tokens */
+  --shadow-card:         0 2px 8px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-card-hover:   0 8px 24px rgba(224, 93, 141, 0.18), 0 2px 6px rgba(0,0,0,0.06);
+  --shadow-modal:        0 24px 64px rgba(0,0,0,0.22), 0 4px 16px rgba(0,0,0,0.12);
+  --shadow-toast:        0 4px 16px rgba(0,0,0,0.14), 0 1px 4px rgba(0,0,0,0.08);
+  --shadow-btn:          0 4px 12px rgba(224, 93, 141, 0.30);
+  --shadow-btn-hover:    0 8px 20px rgba(224, 93, 141, 0.42);
+
+  /* Z-index tokens */
+  --z-base:       1;
+  --z-card:       10;
+  --z-sticky:     100;
+  --z-sidebar:    200;
+  --z-header:     300;
+  --z-dropdown:   400;
+  --z-overlay:    500;
+  --z-modal:      600;
+  --z-toast:      700;
+  --z-auth:       9999;
+}
+
+
+/* ============================================================
+   2. PAGE TRANSITIONS
+   ============================================================ */
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes pageExit {
+  from { opacity: 1; transform: translateY(0);     }
+  to   { opacity: 0; transform: translateY(-10px); }
+}
+
+.view-section { display: none; }
+
+.view-section.active {
+  display: block;
+  animation: pageEnter var(--motion-moderate) var(--ease-out-expo) both;
+}
+
+.view-section.exiting {
+  display: block;
+  animation: pageExit var(--motion-base) var(--ease-in-expo) both;
+  pointer-events: none;
+}
+
+
+/* ============================================================
+   3. HERO CHOREOGRAPHY
+   ============================================================ */
+@keyframes heroLayerEnter {
+  from { opacity: 0; transform: translateY(22px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1);       }
+}
+
+@keyframes heroImageReveal {
+  0%   { clip-path: inset(100% 0 0 0); opacity: 0; }
+  30%  { opacity: 1; }
+  100% { clip-path: inset(0% 0 0 0);   opacity: 1; }
+}
+
+@keyframes floatPillLeft {
+  0%, 100% { transform: translateY(0px)  rotate(-2deg); }
+  50%       { transform: translateY(-8px) rotate(-2deg); }
+}
+
+@keyframes floatPillRight {
+  0%, 100% { transform: translateY(0px)   rotate(2deg); }
+  50%       { transform: translateY(-10px) rotate(2deg); }
+}
+
+.hero-layer-1 {
+  animation: heroLayerEnter var(--motion-hero) var(--ease-out-expo) both;
+  animation-delay: 0ms;
+}
+.hero-layer-2 {
+  animation: heroLayerEnter var(--motion-hero) var(--ease-out-expo) both;
+  animation-delay: 80ms;
+}
+.hero-layer-3 {
+  animation: heroLayerEnter var(--motion-hero) var(--ease-out-expo) both;
+  animation-delay: 160ms;
+}
+.hero-layer-4 {
+  animation: heroLayerEnter var(--motion-hero) var(--ease-out-expo) both;
+  animation-delay: 240ms;
+}
+.hero-layer-5 {
+  animation: heroLayerEnter var(--motion-hero) var(--ease-out-expo) both;
+  animation-delay: 340ms;
+}
+
+.hero-image-reveal {
+  animation: heroImageReveal 0.9s var(--ease-out-expo) both;
+  animation-delay: 200ms;
+}
+
+.float-pill-left {
+  animation: floatPillLeft 4.2s var(--ease-in-out) infinite;
+}
+
+.float-pill-right {
+  animation: floatPillRight 5s var(--ease-in-out) infinite;
+  animation-delay: 0.6s;
+}
+
+
+/* ============================================================
+   4. SCROLL REVEAL
+   ============================================================ */
+.reveal-up,
+.reveal-fade,
+.reveal-scale {
+  will-change: opacity, transform;
+  transition:
+    opacity   var(--motion-moderate) var(--ease-out-expo),
+    transform var(--motion-moderate) var(--ease-out-expo);
+}
+
+.reveal-up              { opacity: 0; transform: translateY(28px); }
+.reveal-up.revealed     { opacity: 1; transform: translateY(0);    }
+
+.reveal-fade            { opacity: 0; }
+.reveal-fade.revealed   { opacity: 1; }
+
+.reveal-scale           { opacity: 0; transform: scale(0.94); }
+.reveal-scale.revealed  { opacity: 1; transform: scale(1);    }
+
+
+/* ============================================================
+   5. STAGGER GRID SYSTEM
+   ============================================================ */
+.stagger-group > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity   var(--motion-moderate) var(--ease-out-expo),
+    transform var(--motion-moderate) var(--ease-out-expo);
+}
+
+.stagger-group.staggered > *:nth-child(1)    { opacity: 1; transform: translateY(0); transition-delay:   0ms; }
+.stagger-group.staggered > *:nth-child(2)    { opacity: 1; transform: translateY(0); transition-delay:  55ms; }
+.stagger-group.staggered > *:nth-child(3)    { opacity: 1; transform: translateY(0); transition-delay: 110ms; }
+.stagger-group.staggered > *:nth-child(4)    { opacity: 1; transform: translateY(0); transition-delay: 165ms; }
+.stagger-group.staggered > *:nth-child(5)    { opacity: 1; transform: translateY(0); transition-delay: 220ms; }
+.stagger-group.staggered > *:nth-child(6)    { opacity: 1; transform: translateY(0); transition-delay: 275ms; }
+.stagger-group.staggered > *:nth-child(7)    { opacity: 1; transform: translateY(0); transition-delay: 310ms; }
+.stagger-group.staggered > *:nth-child(8)    { opacity: 1; transform: translateY(0); transition-delay: 345ms; }
+.stagger-group.staggered > *:nth-child(9)    { opacity: 1; transform: translateY(0); transition-delay: 380ms; }
+.stagger-group.staggered > *:nth-child(n+10) { opacity: 1; transform: translateY(0); transition-delay: 380ms; }
+
+
+/* ============================================================
+   6. INTERACTIVE CARD
+   ============================================================ */
+.card-interactive {
+  transition:
+    transform  var(--motion-base) var(--ease-out-back),
+    box-shadow var(--motion-base) var(--ease-out-expo);
+  will-change: transform, box-shadow;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+}
+
+.card-interactive:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.card-interactive:active {
+  transform: scale(0.982);
+  box-shadow: var(--shadow-card);
+  transition-duration: var(--motion-micro);
+}
+
+
+/* ============================================================
+   7. BUTTON PHYSICS
+   ============================================================ */
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform  var(--motion-base) var(--ease-out-back),
+    box-shadow var(--motion-base) var(--ease-out-expo),
+    opacity    var(--motion-fast) var(--ease-out-expo),
+    background var(--motion-fast) var(--ease-out-expo);
+  will-change: transform;
+}
+
+.btn:hover:not(:disabled)  { transform: translateY(-2px); box-shadow: var(--shadow-btn); }
+.btn:active:not(:disabled) { transform: scale(0.972); box-shadow: none; transition-duration: var(--motion-micro); }
+
+.btn:focus-visible {
+  outline: 2.5px solid rgba(224, 93, 141, 0.7);
+  outline-offset: 3px;
+  transition: outline-offset var(--motion-fast) var(--ease-out-expo);
+}
+
+.btn:disabled { opacity: 0.48; cursor: not-allowed; pointer-events: none; }
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.35) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0);
+  transition:
+    transform 0.5s var(--ease-out-expo),
+    opacity   0.5s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.btn-primary:active::after { transform: scale(2.5); opacity: 1; transition-duration: 0.01ms; }
+
+
+/* ============================================================
+   8. METRIC NUMBER MORPH
+   ============================================================ */
+@keyframes metricReveal {
+  from { opacity: 0; transform: translateY(10px) scale(0.92); filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0) scale(1);       filter: blur(0);   }
+}
+
+@keyframes valPop {
+  0%   { transform: scale(1);    }
+  40%  { transform: scale(1.14); }
+  70%  { transform: scale(0.96); }
+  100% { transform: scale(1);    }
+}
+
+.metric-change-enter { animation: metricReveal var(--motion-moderate) var(--ease-out-expo) both; }
+.val-updated         { animation: valPop var(--motion-moderate) var(--ease-spring) both; }
+
+
+/* ============================================================
+   9. MODAL SYSTEM
+   ============================================================ */
+@keyframes modalBackdropIn {
+  from { opacity: 0; backdrop-filter: blur(0px); }
+  to   { opacity: 1; backdrop-filter: blur(6px);  }
+}
+
+@keyframes modalBackdropOut {
+  from { opacity: 1; backdrop-filter: blur(6px);  }
+  to   { opacity: 0; backdrop-filter: blur(0px); }
+}
+
+@keyframes modalCardIn {
+  from { opacity: 0; transform: scale(0.92) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0);       }
+}
+
+@keyframes modalCardOut {
+  from { opacity: 1; transform: scale(1) translateY(0);        }
+  to   { opacity: 0; transform: scale(0.94) translateY(12px); }
+}
+
+@keyframes bottomSheetIn  { from { transform: translateY(100%); } to { transform: translateY(0);    } }
+@keyframes bottomSheetOut { from { transform: translateY(0);    } to { transform: translateY(100%); } }
+
+.modal-overlay { animation: modalBackdropIn var(--motion-base) var(--ease-out-expo) both; }
+
+.modal-overlay .modal-card,
+.modal-overlay .modal-dialog {
+  animation: modalCardIn var(--motion-moderate) var(--ease-out-back) both;
+  box-shadow: var(--shadow-modal);
+}
+
+.modal-overlay.closing { animation: modalBackdropOut var(--motion-base) var(--ease-in-expo) both; }
+
+.modal-overlay.closing .modal-card,
+.modal-overlay.closing .modal-dialog { animation: modalCardOut var(--motion-base) var(--ease-in-expo) both; }
+
+.bottom-sheet         { animation: bottomSheetIn  var(--motion-moderate) var(--ease-out-expo) both; }
+.bottom-sheet.closing { animation: bottomSheetOut var(--motion-base)     var(--ease-in-expo) both; }
+
+
+/* ============================================================
+   10. TOAST SYSTEM
+   ============================================================ */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(calc(100% + 24px)); }
+  to   { opacity: 1; transform: translateX(0);                  }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; transform: translateX(0);                  max-height: 80px; margin-bottom: 8px; }
+  to   { opacity: 0; transform: translateX(calc(100% + 24px)); max-height: 0;    margin-bottom: 0;   }
+}
+
+.toast            { animation: toastIn  var(--motion-moderate) var(--ease-out-back) both; box-shadow: var(--shadow-toast); }
+.toast.toast-exit { animation: toastOut var(--motion-base)     var(--ease-in-expo) both; pointer-events: none; }
+
+
+/* ============================================================
+   11. SKELETON LOADING
+   ============================================================ */
+@keyframes skeletonShimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(224, 93, 141, 0.06) 25%,
+    rgba(224, 93, 141, 0.14) 50%,
+    rgba(224, 93, 141, 0.06) 75%
+  );
+  background-size: 800px 100%;
+  animation: skeletonShimmer 1.5s var(--ease-linear) infinite;
+  border-radius: 6px;
+}
+
+.skeleton-text          { height: 14px; border-radius: 4px; }
+.skeleton-text.wide     { width: 80%; }
+.skeleton-text.medium   { width: 55%; }
+.skeleton-text.short    { width: 30%; }
+.skeleton-card          { height: 160px; border-radius: 14px; }
+.skeleton-circle        { border-radius: 50%; width: 40px; height: 40px; }
+.skeleton-metric        { height: 42px; width: 70px; border-radius: 8px; }
+
+
+/* ============================================================
+   12. LIVE INDICATORS
+   ============================================================ */
+@keyframes liveBreath {
+  0%, 100% { transform: scale(1);    box-shadow: 0 0 0 0   rgba(224, 93, 141, 0.6); }
+  50%       { transform: scale(1.15); box-shadow: 0 0 0 6px rgba(224, 93, 141, 0);   }
+}
+
+@keyframes radarExpand {
+  0%   { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(2.4); opacity: 0;   }
+}
+
+@keyframes heartbeatIcon {
+  0%, 14%, 100% { transform: scale(1);    }
+  7%            { transform: scale(1.22); }
+  21%           { transform: scale(1.10); }
+}
+
+.live-pulse-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #e05d8d;
+  animation: liveBreath 2s var(--ease-in-out) infinite;
+  flex-shrink: 0;
+}
+
+.live-radar { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+
+.live-radar::before,
+.live-radar::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(224, 93, 141, 0.5);
+  animation: radarExpand 2.4s var(--ease-out-expo) infinite;
+}
+
+.live-radar::after  { animation-delay: 1.2s; }
+
+.heartbeat-icon {
+  animation: heartbeatIcon 1.8s var(--ease-in-out) infinite;
+  transform-origin: center;
+}
+
+
+/* ============================================================
+   13. SIDEBAR ACTIVE ITEM & HOVER ANIMATION
+   ============================================================ */
+@keyframes navIconPop {
+  0%   { transform: scale(1);    }
+  40%  { transform: scale(1.18); }
+  70%  { transform: scale(0.96); }
+  100% { transform: scale(1.08); }
+}
+
+.nav-item {
+  transition: background-color var(--motion-fast) var(--ease-out-quad),
+              color var(--motion-fast) var(--ease-out-quad),
+              transform var(--motion-fast) var(--ease-out-quad),
+              box-shadow var(--motion-fast) var(--ease-out-quad);
+}
+
+.nav-item:hover .icon {
+  animation: navIconPop var(--motion-moderate) var(--ease-spring) both;
+}
+
+
+
+/* ============================================================
+   14. HEADER SCROLL
+   ============================================================ */
+.top-header {
+  transition:
+    background      var(--motion-moderate) var(--ease-out-expo),
+    box-shadow      var(--motion-moderate) var(--ease-out-expo),
+    backdrop-filter var(--motion-moderate) var(--ease-out-expo);
+  will-change: background, box-shadow;
+}
+
+.top-header.scrolled {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 12px rgba(0,0,0,0.08);
+}
+
+
+/* ============================================================
+   15. AVATAR DROPDOWN
+   ============================================================ */
+@keyframes avatarMenuIn {
+  from { opacity: 0; transform: translateY(-8px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+.avatar-dropdown-menu       { display: none; transform-origin: top right; }
+.avatar-dropdown-menu.open  { display: block; animation: avatarMenuIn var(--motion-base) var(--ease-out-back) both; }
+
+
+/* ============================================================
+   16. BAND CONNECTION STATES
+   ============================================================ */
+@keyframes pairingRing {
+  0%   { transform: scale(1);   opacity: 0.8; }
+  100% { transform: scale(2.2); opacity: 0;   }
+}
+
+@keyframes connectSuccess {
+  0%   { transform: scale(0.8)  rotate(-10deg); opacity: 0; }
+  60%  { transform: scale(1.15) rotate(3deg);   opacity: 1; }
+  80%  { transform: scale(0.95) rotate(-1deg);  opacity: 1; }
+  100% { transform: scale(1)    rotate(0deg);   opacity: 1; }
+}
+
+.band-pairing-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.band-pairing-ring::before,
+.band-pairing-ring::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(224, 93, 141, 0.55);
+  animation: pairingRing 1.8s var(--ease-out-expo) infinite;
+}
+
+.band-pairing-ring::after  { animation-delay: 0.9s; }
+
+.connect-success-check {
+  animation: connectSuccess var(--motion-moderate) var(--ease-spring) both;
+}
+
+
+/* ============================================================
+   17. CHART SYSTEM
+   ============================================================ */
+@keyframes chartReveal {
+  from { opacity: 0; transform: scaleY(0.94) translateY(10px); }
+  to   { opacity: 1; transform: scaleY(1)    translateY(0);    }
+}
+
+@keyframes chartFadeOut {
+  from { opacity: 1; transform: scale(1);    }
+  to   { opacity: 0; transform: scale(0.96); }
+}
+
+@keyframes chartFadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1);    }
+}
+
+.chart-reveal   { transform-origin: bottom center; animation: chartReveal  var(--motion-moderate) var(--ease-out-expo) both; }
+.chart-fade-out { animation: chartFadeOut var(--motion-fast) var(--ease-in-expo)  both; pointer-events: none; }
+.chart-fade-in  { animation: chartFadeIn  var(--motion-base) var(--ease-out-expo) both; }
+
+
+/* ============================================================
+   18. CYCLE CALENDAR
+   ============================================================ */
+@keyframes calExitLeft  { from { opacity:1; transform:translateX(0);     } to { opacity:0; transform:translateX(-24px); } }
+@keyframes calExitRight { from { opacity:1; transform:translateX(0);     } to { opacity:0; transform:translateX( 24px); } }
+@keyframes calEnterLeft { from { opacity:0; transform:translateX( 24px); } to { opacity:1; transform:translateX(0);     } }
+@keyframes calEnterRight{ from { opacity:0; transform:translateX(-24px); } to { opacity:1; transform:translateX(0);     } }
+
+@keyframes dateFill {
+  0%   { transform: scale(0.4);  opacity: 0; }
+  70%  { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1);    opacity: 1; }
+}
+
+.cal-exit-left  { animation: calExitLeft   var(--motion-base)     var(--ease-in-expo)  both; }
+.cal-exit-right { animation: calExitRight  var(--motion-base)     var(--ease-in-expo)  both; }
+.cal-enter-left {
+  animation: calEnterLeft  var(--motion-moderate) var(--ease-out-expo) both;
+  animation-delay: var(--motion-fast);
+}
+.cal-enter-right {
+  animation: calEnterRight var(--motion-moderate) var(--ease-out-expo) both;
+  animation-delay: var(--motion-fast);
+}
+
+.date-fill-anim { animation: dateFill var(--motion-base) var(--ease-spring) both; }
+
+.cycle-progress-ring .ring-fill {
+  transition: stroke-dashoffset 0.9s var(--ease-out-expo);
+  transform-origin: center;
+  transform: rotate(-90deg);
+}
+
+
+/* ============================================================
+   19. SYMPTOM CHIP
+   ============================================================ */
+@keyframes checkAppear {
+  0%   { transform: scale(0)   rotate(-20deg); opacity: 0; }
+  70%  { transform: scale(1.2) rotate(5deg);   opacity: 1; }
+  100% { transform: scale(1)   rotate(0deg);   opacity: 1; }
+}
+
+.symptom-chip {
+  transition:
+    background   var(--motion-fast) var(--ease-out-expo),
+    border-color var(--motion-fast) var(--ease-out-expo),
+    transform    var(--motion-base) var(--ease-out-back),
+    box-shadow   var(--motion-fast) var(--ease-out-expo),
+    color        var(--motion-fast) var(--ease-out-expo);
+  cursor: pointer;
+  user-select: none;
+  will-change: transform;
+}
+
+.symptom-chip:hover    { transform: translateY(-2px) scale(1.03); box-shadow: 0 4px 12px rgba(224, 93, 141, 0.18); }
+.symptom-chip:active   { transform: scale(0.95); transition-duration: var(--motion-micro); }
+.symptom-chip.selected { background: rgba(224, 93, 141, 0.14); border-color: #e05d8d; color: #c0385f; }
+
+.chip-check { animation: checkAppear var(--motion-base) var(--ease-spring) both; }
+
+
+/* ============================================================
+   20. WELLNESS BREATHING ORB
+   ============================================================ */
+.breathing-orb {
+  transition:
+    transform  1.4s var(--ease-in-out),
+    box-shadow 1.4s var(--ease-in-out),
+    background 1.4s var(--ease-in-out);
+  will-change: transform, box-shadow;
+  border-radius: 50%;
+}
+
+.breathing-orb.inhale {
+  transform: scale(1.32);
+  box-shadow:
+    0 0 0 16px rgba(224,93,141,0.10),
+    0 0 0 32px rgba(224,93,141,0.05),
+    0 0 60px   rgba(224,93,141,0.25);
+}
+
+.breathing-orb.hold-in {
+  transform: scale(1.32);
+  box-shadow:
+    0 0 0 18px rgba(224,93,141,0.12),
+    0 0 0 36px rgba(224,93,141,0.06),
+    0 0 70px   rgba(224,93,141,0.28);
+  transition-duration: 0.3s;
+}
+
+.breathing-orb.exhale {
+  transform: scale(0.78);
+  box-shadow:
+    0 0 0  4px rgba(224,93,141,0.04),
+    0 0 0  8px rgba(224,93,141,0.02),
+    0 0 20px  rgba(224,93,141,0.08);
+}
+
+.breathing-orb.hold-out {
+  transform: scale(0.78);
+  box-shadow:
+    0 0 0 2px rgba(224,93,141,0.03),
+    0 0 0 4px rgba(224,93,141,0.01),
+    0 0 12px  rgba(224,93,141,0.05);
+  transition-duration: 0.3s;
+}
+
+
+/* ============================================================
+   21. AMBIENT BACKGROUNDS
+   ============================================================ */
+@keyframes ambientDrift1 {
+  0%   { transform: translate(0px,   0px)  scale(1);    }
+  25%  { transform: translate(22px, -18px) scale(1.06); }
+  50%  { transform: translate(-12px, 28px) scale(0.97); }
+  75%  { transform: translate(16px,  12px) scale(1.03); }
+  100% { transform: translate(0px,   0px)  scale(1);    }
+}
+
+@keyframes ambientDrift2 {
+  0%   { transform: translate(0px,   0px)  scale(1);    }
+  30%  { transform: translate(-20px, 16px) scale(1.04); }
+  60%  { transform: translate(18px, -22px) scale(0.98); }
+  100% { transform: translate(0px,   0px)  scale(1);    }
+}
+
+.ambient-bg-shape {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  filter: blur(60px);
+  opacity: 0.55;
+  z-index: 0;
+}
+
+.ambient-pink {
+  background: radial-gradient(circle, rgba(224,93,141,0.45), transparent 65%);
+  animation: ambientDrift1 18s var(--ease-in-out) infinite;
+}
+
+.ambient-blue {
+  background: radial-gradient(circle, rgba(109,164,234,0.38), transparent 65%);
+  animation: ambientDrift2 22s var(--ease-in-out) infinite;
+}
+
+
+/* ============================================================
+   22. PROGRESS TRANSITIONS
+   ============================================================ */
+@keyframes hydrationComplete {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+.progress-bar-fill {
+  transition: width 0.8s var(--ease-out-expo);
+  will-change: width;
+}
+
+.progress-ring-circle {
+  transition: stroke-dashoffset 0.9s var(--ease-out-expo);
+  transform-origin: center;
+  transform: rotate(-90deg);
+}
+
+.progress-bar-fill.hydration-complete {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0)    0%,
+    rgba(255,255,255,0.55) 50%,
+    rgba(255,255,255,0)    100%
+  );
+  background-size: 200% auto;
+  animation: hydrationComplete 1.2s var(--ease-out-expo) both;
+}
+
+
+/* ============================================================
+   23. ASSESSMENT STEPPER
+   ============================================================ */
+@keyframes stepEnter { from { opacity: 0; transform: translateX( 30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes stepExit  { from { opacity: 1; transform: translateX(0);     } to { opacity: 0; transform: translateX(-30px); } }
+
+@keyframes analysisSpin { to { transform: rotate(360deg); } }
+
+.step-enter { animation: stepEnter var(--motion-moderate) var(--ease-out-expo) both; }
+.step-exit  { animation: stepExit  var(--motion-base)     var(--ease-in-expo) both; pointer-events: none; }
+
+.analysis-spinner {
+  width: 36px; height: 36px;
+  border: 3px solid rgba(224, 93, 141, 0.2);
+  border-top-color: #e05d8d;
+  border-radius: 50%;
+  animation: analysisSpin 0.8s var(--ease-linear) infinite;
+}
+
+.assessment-result-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity   var(--motion-moderate) var(--ease-out-expo),
+    transform var(--motion-moderate) var(--ease-out-expo);
+}
+
+.assessment-result-item.revealed { opacity: 1; transform: translateY(0); }
+
+
+/* ============================================================
+   24. ALERT ENTRANCE
+   ============================================================ */
+@keyframes alertEnter {
+  from { opacity: 0; transform: translateX(-12px) scale(0.97); }
+  to   { opacity: 1; transform: translateX(0)     scale(1);    }
+}
+
+.alert-item-enter   { animation: alertEnter var(--motion-moderate) var(--ease-out-back) both; }
+.alert-acknowledged { opacity: 0.42; transition: opacity var(--motion-base) var(--ease-out-expo); pointer-events: none; }
+
+
+/* ============================================================
+   25. FEMIAI CHAT
+   ============================================================ */
+@keyframes chatMsgUser {
+  from { opacity: 0; transform: translateX( 16px) scale(0.96); }
+  to   { opacity: 1; transform: translateX(0)     scale(1);    }
+}
+
+@keyframes chatMsgAI {
+  from { opacity: 0; transform: translateX(-16px) scale(0.96); }
+  to   { opacity: 1; transform: translateX(0)     scale(1);    }
+}
+
+@keyframes thinkDot {
+  0%, 80%, 100% { transform: translateY(0);    opacity: 0.4; }
+  40%           { transform: translateY(-6px); opacity: 1;   }
+}
+
+@keyframes fabIdleBreath {
+  0%, 100% { transform: scale(1);    box-shadow: 0 4px 18px rgba(224,93,141,0.35); }
+  50%      { transform: scale(1.05); box-shadow: 0 8px 28px rgba(224,93,141,0.50); }
+}
+
+@keyframes panelExpandFromFab {
+  from {
+    opacity: 0;
+    transform: scale(0.5) translateY(20px);
+    transform-origin: bottom right;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    transform-origin: bottom right;
+  }
+}
+
+@keyframes sourceBadgeFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+.chat-msg-user { animation: chatMsgUser var(--motion-base) var(--ease-out-back) both; }
+.chat-msg-ai   { animation: chatMsgAI   var(--motion-base) var(--ease-out-back) both; }
+
+.suggestion-chip {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity    var(--motion-base) var(--ease-out-expo),
+    transform  var(--motion-base) var(--ease-out-expo),
+    background var(--motion-fast) var(--ease-out-expo);
+}
+
+.suggestion-chip.chip-visible { opacity: 1; transform: translateY(0); }
+
+.think-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #e05d8d;
+  animation: thinkDot 1.4s var(--ease-in-out) infinite;
+  display: inline-block;
+}
+
+.think-dot:nth-child(1) { animation-delay:   0ms; }
+.think-dot:nth-child(2) { animation-delay: 160ms; }
+.think-dot:nth-child(3) { animation-delay: 320ms; }
+
+.femiai-fab-idle     { animation: fabIdleBreath 3s var(--ease-in-out) infinite; }
+.femiai-panel-open   { animation: panelExpandFromFab var(--motion-moderate) var(--ease-out-back) both; }
+.source-badge-reveal { animation: sourceBadgeFade var(--motion-base) var(--ease-out-expo) both; }
+
+
+/* ============================================================
+   26. WORKSPACE
+   ============================================================ */
+@keyframes wsHeroPulse {
+  0%, 100% { box-shadow: 0 0 0  0   rgba(105,219,153,0.55); }
+  50%      { box-shadow: 0 0 0 10px rgba(105,219,153,0);    }
+}
+
+@keyframes timelineDraw {
+  from { stroke-dashoffset: 1000; }
+  to   { stroke-dashoffset: 0;    }
+}
+
+.ws-hero-connected { animation: wsHeroPulse 2.4s var(--ease-in-out) infinite; }
+
+.timeline-line {
+  stroke-dasharray:  1000;
+  stroke-dashoffset: 1000;
+  animation: timelineDraw 1.2s var(--ease-out-expo) forwards;
+}
+
+.timeline-event {
+  opacity: 0;
+  transform: scale(0.8);
+  transition:
+    opacity   var(--motion-base) var(--ease-out-back),
+    transform var(--motion-base) var(--ease-out-back);
+}
+
+.timeline-event.event-visible { opacity: 1; transform: scale(1); }
+
+
+/* ============================================================
+   27. ACCORDION
+   ============================================================ */
+.accordion-body {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    max-height var(--motion-moderate) var(--ease-out-expo),
+    opacity    var(--motion-base)     var(--ease-out-expo);
+}
+
+/* max-height is set to scrollHeight via JS */
+.accordion-body.open { opacity: 1; }
+
+
+/* ============================================================
+   28. SUCCESS MOMENTS
+   ============================================================ */
+@keyframes checkDraw {
+  0%   { stroke-dashoffset: 120; opacity: 0; }
+  20%  { opacity: 1; }
+  100% { stroke-dashoffset: 0;   opacity: 1; }
+}
+
+.check-draw path,
+.check-draw polyline {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  animation: checkDraw 0.55s var(--ease-out-expo) forwards;
+}
+
+.check-draw path:nth-child(2),
+.check-draw polyline:nth-child(2) { animation-delay: 0.12s; }
+
+
+/* ============================================================
+   29. FORM VALIDATION
+   ============================================================ */
+@keyframes fieldNudge {
+  0%   { transform: translateX(0);    }
+  20%  { transform: translateX(-6px); }
+  40%  { transform: translateX( 6px); }
+  60%  { transform: translateX(-4px); }
+  80%  { transform: translateX( 4px); }
+  100% { transform: translateX(0);    }
+}
+
+.field-error {
+  animation: fieldNudge var(--motion-moderate) var(--ease-in-out) both;
+  border-color: #e05d8d !important;
+}
+
+.form-input {
+  transition:
+    border-color var(--motion-fast) var(--ease-out-expo),
+    box-shadow   var(--motion-fast) var(--ease-out-expo),
+    background   var(--motion-fast) var(--ease-out-expo);
+}
+
+.form-input:focus {
+  border-color: #e05d8d;
+  box-shadow: 0 0 0 3px rgba(224, 93, 141, 0.18);
+  outline: none;
+}
+
+
+/* ============================================================
+   30. TIME-AWARE AMBIENCE
+   ============================================================ */
+/* Morning 5–11 */
+.time-morning   .ambient-pink  { opacity: 0.50; }
+.time-morning   .ambient-blue  { opacity: 0.30; }
+
+/* Afternoon 12–17 */
+.time-afternoon .ambient-pink  { opacity: 0.40; }
+.time-afternoon .ambient-blue  { opacity: 0.50; }
+
+/* Evening 18–21 */
+.time-evening   .ambient-pink  { opacity: 0.60; }
+.time-evening   .ambient-blue  { opacity: 0.35; }
+
+/* Night 22–4 */
+.time-night     .ambient-pink  { opacity: 0.25; }
+.time-night     .ambient-blue  { opacity: 0.45; }
+
+
+/* ============================================================
+   31. TAB VISIBILITY
+   ============================================================ */
+.tab-hidden .ambient-pink,
+.tab-hidden .ambient-blue,
+.tab-hidden .live-pulse-dot,
+.tab-hidden .live-radar::before,
+.tab-hidden .live-radar::after,
+.tab-hidden .heartbeat-icon,
+.tab-hidden .band-pairing-ring::before,
+.tab-hidden .band-pairing-ring::after,
+.tab-hidden .femiai-fab-idle,
+.tab-hidden .float-pill-left,
+.tab-hidden .float-pill-right {
+  animation-play-state: paused;
+}
+
+
+/* ============================================================
+   32. CUSTOM SCROLLBARS
+   ============================================================ */
+.content-scroll-area::-webkit-scrollbar,
+.femiai-chat-messages::-webkit-scrollbar { width: 5px; }
+
+.content-scroll-area::-webkit-scrollbar-track,
+.femiai-chat-messages::-webkit-scrollbar-track { background: transparent; }
+
+.content-scroll-area::-webkit-scrollbar-thumb,
+.femiai-chat-messages::-webkit-scrollbar-thumb {
+  background: rgba(224, 93, 141, 0.35);
+  border-radius: 3px;
+}
+
+.content-scroll-area::-webkit-scrollbar-thumb:hover,
+.femiai-chat-messages::-webkit-scrollbar-thumb:hover {
+  background: rgba(224, 93, 141, 0.60);
+}
+
+/* Sidebar Navigation Scrollbar (Hidden for clean aesthetic) */
+.main-nav::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+  display: none;
+}
+
+/* Firefox */
+.content-scroll-area,
+.femiai-chat-messages {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(224, 93, 141, 0.35) transparent;
+}
+
+.main-nav {
+  scrollbar-width: none;
+}
+
+
+
+/* ============================================================
+   33. Z-INDEX APPLICATIONS
+   ============================================================ */
+.sidebar              { z-index: var(--z-sidebar);  }
+.top-header           { z-index: var(--z-header);   }
+.avatar-dropdown-menu { z-index: var(--z-dropdown); }
+.modal-overlay        { z-index: var(--z-modal);    }
+.toast-container      { z-index: var(--z-toast);    }
+#auth-loading-screen  { z-index: var(--z-auth) !important; }
+
+
+/* ============================================================
+   34. REPORT ITEMS
+   ============================================================ */
+@keyframes reportItemReveal {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0);     }
+}
+
+.report-item-enter {
+  animation: reportItemReveal var(--motion-moderate) var(--ease-out-expo) both;
+}
+
+
+/* ============================================================
+   35. MAGNETIC BUTTON
+   ============================================================ */
+.magnetic-btn {
+  transition:
+    transform  var(--motion-fast) var(--ease-out-expo),
+    box-shadow var(--motion-fast) var(--ease-out-expo);
+  will-change: transform;
+  cursor: pointer;
+}
+
+
+/* ============================================================
+   36. EARLY PUBERTY PATTERN AWARENESS ULTRA PREMIUM MOTION
+   ============================================================ */
+@keyframes epHeroImageEnter {
+  from { opacity: 0; transform: translateX(12px) scale(1.02); }
+  to   { opacity: 0.94; transform: translateX(0) scale(1);     }
+}
+
+@keyframes epAmbientDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(14px, -10px) scale(1.05); }
+}
+
+@keyframes epTabCrossfade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes epNodeEnter {
+  from { opacity: 0; transform: scale(0.85) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0);       }
+}
+
+@keyframes epReviewPulse {
+  0%, 100% { opacity: 0.6; transform: scale(0.98); }
+  50%       { opacity: 1;   transform: scale(1.02); }
+}
+
+@keyframes epResultCardEnter {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes epModalEnter {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1);       }
+}
+
+.ep-hero-badge   { animation: heroLayerEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0ms both; }
+.ep-hero-title   { animation: heroLayerEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) 60ms both; }
+.ep-hero-desc    { animation: heroLayerEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) 120ms both; }
+.ep-hero-actions { animation: heroLayerEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) 180ms both; }
+.ep-hero-safety  { animation: heroLayerEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) 240ms both; }
+.ep-hero-image   { animation: epHeroImageEnter 0.75s cubic-bezier(0.22, 1, 0.36, 1) 100ms both; }
+
+.ep-ambient-glow {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244,175,195,0.25) 0%, rgba(190,232,247,0.15) 60%, transparent 80%);
+  pointer-events: none;
+  animation: epAmbientDrift 22s ease-in-out infinite;
+  z-index: 1;
+}
+
+.ep-tab-pane {
+  animation: epTabCrossfade 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ep-select-card {
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background: var(--bg-card);
+}
+
+.ep-select-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--pink-primary);
+  box-shadow: 0 6px 18px rgba(244,175,195,0.25);
+}
+
+.ep-select-card:active {
+  transform: scale(0.98);
+}
+
+.ep-select-card.selected {
+  background: linear-gradient(135deg, rgba(251,225,234,0.45), rgba(230,247,253,0.45));
+  border-color: var(--pink-primary);
+  box-shadow: 0 4px 14px rgba(244,175,195,0.3);
+}
+
+.ep-result-card {
+  animation: epResultCardEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ep-timeline-event {
+  animation: epNodeEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.modal-card {
+  animation: epModalEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+
+/* ============================================================
+   37. REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration:        0.01ms !important;
+    animation-iteration-count: 1      !important;
+    transition-duration:       0.01ms !important;
+    scroll-behavior:           auto   !important;
+  }
+
+  .ambient-bg-shape { display: none !important; }
+
+  .hero-layer-1,
+  .hero-layer-2,
+  .hero-layer-3,
+  .hero-layer-4,
+  .hero-layer-5 {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .reveal-up,
+  .reveal-fade,
+  .reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .stagger-group > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ============================================================
+   37. PRINT
+   ============================================================ */
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .ambient-bg-shape,
+  .live-pulse-dot,
+  .live-radar::before,
+  .live-radar::after,
+  .band-pairing-ring::before,
+  .band-pairing-ring::after,
+  .femiai-fab-idle,
+  .analysis-spinner,
+  .skeleton {
+    display: none !important;
+  }
+
+  .modal-overlay,
+  .toast-container,
+  .avatar-dropdown-menu {
+    display: none !important;
+  }
+
+  .view-section {
+    display: block !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+/* ============================================================
+   END — FemCare Motion Design System  |  motion.css
+   ============================================================ */

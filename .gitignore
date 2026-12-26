@@ -1,0 +1,31 @@
+.gradle/
+.idea/
+local.properties
+**/build/
+*.iml
+
+# Runtime database and generated token; never commit
+runtime/
+__pycache__/
+*.pyc
+
+# Private data
+runtime/
+*.sqlite3*
+*.db
+*.env
+.env*
+token.txt
+*.jks
+*.keystore
+
+# Generated files
+__pycache__/
+*.pyc
+.gradle/
+.idea/
+build/
+local.properties
+*.apk
+*.aab
+node_modules/

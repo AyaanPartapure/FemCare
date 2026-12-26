@@ -1,0 +1,3 @@
+# Optional adapters; simulator, API and SQLite need no pip packages.
+pyserial>=3.5,<4
+bleak>=0.22,<2
